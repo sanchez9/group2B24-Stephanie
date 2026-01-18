@@ -2,10 +2,7 @@ package utils;
 
 import org.apache.commons.io.FileUtils;
 import org.junit.Assert;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -76,6 +73,20 @@ public class CommonMethods extends PageInitializer{
         element.clear();
         element.sendKeys(text);
     }
+
+
+    public boolean isDisplayed(WebElement element) {
+        try {
+            getWait().until(ExpectedConditions.visibilityOf(element));
+            boolean displayed = element.isDisplayed();
+            Assert.assertTrue("Element should be displayed on the page",displayed);
+            return displayed;
+        } catch (TimeoutException | NoSuchElementException e) {
+            Assert.fail("Element is not displayed on the page. Exception: " + e.getMessage());
+            return false; // This will never be reached but satisfies method return
+        }
+    }
+
     //this method validates by attribute value, passing expected results as a String, and element(for the actual results)
     //not sure about attributeToBeNotEmpty() method
     public void fieldValueValidationByValue(String expectedValue, WebElement element){
@@ -100,10 +111,19 @@ public class CommonMethods extends PageInitializer{
     }
 
     // overloading the above method With optional custom message
-    public void fieldValueValidationByText(String expectedValue, WebElement element, String Message){
-        getWait().until(ExpectedConditions.visibilityOf(element));
-        String actualValue=element.getText();
-        Assert.assertEquals(expectedValue,actualValue);
+    public void fieldValueValidationByText(String expectedValue, WebElement element, String message){
+        try {
+            // Wait until element is visible
+            getWait().until(ExpectedConditions.visibilityOf(element));
+
+            // Get actual text and trim whitespace
+            String actualValue = element.getText().trim();
+
+            // Assertion with custom message
+            Assert.assertEquals( message,expectedValue, actualValue);
+        } catch (TimeoutException e) {
+            Assert.fail(message + " - Element was not visible on the page.");
+        }
     }
 
     public byte[] takeScreenshot(String fileName){
@@ -132,4 +152,9 @@ public class CommonMethods extends PageInitializer{
         return sdf.format(date);
     }
 
+    public void login() throws IOException {
+        sendText(ConfigReader.read("userName"),loginpage.usernameField);
+        sendText(ConfigReader.read("password"),loginpage.passwordField);
+        click(loginpage.loginButton);
+}
 }

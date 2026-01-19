@@ -17,6 +17,8 @@ public class AddEmployeePage extends CommonMethods {
     public WebElement saveButton;
     @FindBy(xpath = "//h6[text()='Personal Details']")
     public WebElement persDetails;
+    @FindBy(xpath = "(//input[@class='oxd-input oxd-input--active'])[2]")
+    public WebElement createdID;
     public AddEmployeePage(){
         PageFactory.initElements(driver, this);
     }

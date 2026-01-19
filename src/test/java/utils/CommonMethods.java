@@ -15,9 +15,14 @@ import java.rmi.RemoteException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
+import org.openqa.selenium.By;
 
 public class CommonMethods extends PageInitializer{
     public static WebDriver driver;
+
+    protected String SAVED_EMP_ID;
+    protected String SAVED_EMP_NAME;
+
     public static void setupApplication() throws IOException {
         // read the properties file and launch the browser specified in it.
         // the switch launches the browser set in the properties file without changing the code.
@@ -73,17 +78,110 @@ public class CommonMethods extends PageInitializer{
         element.clear();
         element.sendKeys(text);
     }
+    //overload sendText
+    public void sendText(WebElement element,String text){
+        waitForElementToBeVisible(element);
+        element.clear();
+        element.sendKeys(text);
+    }
 
+    public void clear(WebElement element) {
+        element.clear();
+    }
+    public void saveEmployee(String name, String id) {
+        SAVED_EMP_NAME = name;
+        SAVED_EMP_ID = id;
+    }
+
+    public String getSavedEmpId() {
+        if (SAVED_EMP_ID == null) {
+            throw new RuntimeException("SAVED_EMP_ID not set");
+        }
+        return SAVED_EMP_ID;
+    }
+
+    public String getSavedEmpName() {
+        if (SAVED_EMP_NAME == null || SAVED_EMP_NAME.isEmpty()) {
+            throw new RuntimeException("SAVED_EMP_NAME not set");
+        }
+        return SAVED_EMP_NAME;
+    }
+    public boolean isNoRecordsFound() {
+        try {
+            return employeeSearchPage.noRecFound.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void createEmployeeFromFullName(String fullName) {
+        click(addEmployeePage.addEmployee);
+
+        String[] parts = fullName.trim().split("\\s+");
+        String firstName = parts[0];
+        String lastName = parts.length > 1 ? parts[1] : "Test";
+
+        sendText(firstName, addEmployeePage.firstName);
+        sendText(lastName, addEmployeePage.lastName);
+        click(addEmployeePage.saveButton);
+    }
+
+    public void validateExactEmployeeId(String expectedId) {
+        waitForElementToBeVisible(employeeSearchPage.getID);
+        String actualId = employeeSearchPage.getID.getText().trim();
+        Assert.assertEquals(expectedId, actualId);
+    }
+
+    //this method will search for an employee by name
+    public void searchEmployeeByName(String name) {
+        sendText(name, employeeSearchPage.empNameSearchField);
+        employeeSearchPage.empNameSearchField.sendKeys(Keys.ENTER);
+        click(employeeSearchPage.searchButton);
+        waitForSearchToFinish();
+    }
+
+    //this method will search for an employee by empID
+    public void searchEmployeeByID(String employeeID) {
+        sendText(employeeID, employeeSearchPage.empIdSearchField);
+        click(employeeSearchPage.searchButton);
+        waitForSearchToFinish();
+    }
+    public void waitForSearchToFinish() {
+        // 1) wait until spinner disappears (if it exists)
+        try {
+            getWait().until(driver ->
+                    driver.findElements(By.cssSelector("div.oxd-loading-spinner")).size() == 0
+            );
+        } catch (Exception ignored) {}
+        // 2) then wait until either results OR no records shows up
+        getWait().until(driver ->
+                driver.findElements(By.xpath("//div[contains(@class,'oxd-table-body')]//div[contains(@class,'oxd-table-row')]")).size() > 0
+                        || driver.findElements(By.xpath("//*[normalize-space()='No Records Found']")).size() > 0
+        );
+    }
+
+    // Used for non-existing / special characters
+    public void validateNoRecordsFound() {
+        if (!isDisplayed(employeeSearchPage.noRecFound)) {
+            throw new AssertionError("'No Records Found' message was expected but not displayed.");
+        }
+    }
+
+    // Used ONLY when searching by Employee ID
+    public void validateExactEmployeeIdDisplayed(String expectedId) {
+        waitForSearchToFinish();
+        String actualId = employeeSearchPage.firstRowIdCell.getText().trim();
+        Assert.assertEquals("Employee ID mismatch.", expectedId, actualId);
+    }
 
     public boolean isDisplayed(WebElement element) {
         try {
             getWait().until(ExpectedConditions.visibilityOf(element));
-            boolean displayed = element.isDisplayed();
-            Assert.assertTrue("Element should be displayed on the page",displayed);
-            return displayed;
+            Assert.assertTrue("Element should be displayed", element.isDisplayed());
+            return true;
         } catch (TimeoutException | NoSuchElementException e) {
-            Assert.fail("Element is not displayed on the page. Exception: " + e.getMessage());
-            return false; // This will never be reached but satisfies method return
+            Assert.fail("Element is not displayed. " + e.getMessage());
+            return false;
         }
     }
 

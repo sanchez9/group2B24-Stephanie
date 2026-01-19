@@ -3,6 +3,7 @@ package steps;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.Keys;
 import utils.CommonMethods;
 
 import java.io.IOException;
@@ -11,100 +12,131 @@ import java.util.Map;
 
 
 public class EmployeeSearch extends CommonMethods {
-    public static String employeeID;
-    public static String employeeName;
-    public static String expectedResult;
+
     @Given("the admin user is logged into the HRMS application")
     public void the_admin_user_is_logged_into_the_hrms_application() throws IOException {
         login();
     }
+
     @Given("the admin navigates to the PIM Employee List page")
     public void the_admin_navigates_to_the_pim_employee_list_page() {
         click(dashboardPage.pimOption);
         click(employeeSearchPage.empList);
+        waitForElementToBeVisible(employeeSearchPage.searchButton);
     }
-    @Given("an employee named {string} exists in the system")
-    public void an_employee_named_exists_in_the_system(String name) {
-        employeeName=name;
-        //search if employee exists in the system
-        sendText(name, employeeSearchPage.empNameSearchField);
-        click(employeeSearchPage.searchButton);
 
-        if(isDisplayed(employeeSearchPage.noRecFound)){
-            //employee doesn't exist-create an employee
-            click(addEmployeePage.addEmployee);
-            String firstName=name.split(" ")[0];
-            String lastName=name.split(" ")[1];
-            sendText(firstName, addEmployeePage.firstName);
-            sendText(lastName, addEmployeePage.lastName);
-            click(addEmployeePage.saveButton);
-            isDisplayed(addEmployeePage.persDetails);
+    @Given("an employee named {string} exists in the system")
+    public void an_employee_named_exists_in_the_system(String fullName) {
+
+        // Make sure we are on Employee List page and fields are clean
+        clear(employeeSearchPage.empNameSearchField);
+        clear(employeeSearchPage.empIdSearchField);
+        // Search by full name
+        searchEmployeeByName(fullName);
+
+        // If not found -> create employee then capture generated ID
+        if (isNoRecordsFoundSafe()) {
+            // using method to add employee from provided full name
+            createEmployeeFromFullName(fullName);
+            // Capture ID from Personal Details page (input value)
+            waitForElementToBeVisible(addEmployeePage.createdID);
+            String createdId = addEmployeePage.createdID.getAttribute("value");
+            saveEmployee(fullName, createdId);
+            // Go back to Employee List
+            click(dashboardPage.pimOption);
+            click(employeeSearchPage.empList);
+            waitForElementToBeVisible(employeeSearchPage.searchButton);
+
+        } else {
+            // Found -> capture ID from results table (cell text)
+            // employeeSearchPage.getID should be the ID cell in first row
+            waitForElementToBeVisible(employeeSearchPage.getID);
+            String existingId = employeeSearchPage.getID.getText().trim();
+            saveEmployee(fullName, existingId);
         }
-    }
-    @Given("the system retrieves the Employee ID for {string}")
-    public void the_system_retrieves_the_employee_id_for(String name) {
-        click(employeeSearchPage.empList);
-        sendText(name, employeeSearchPage.empNameSearchField);
-        click(employeeSearchPage.searchButton);
-        waitForElementToBeVisible(employeeSearchPage.getID);
-        employeeID=employeeSearchPage.getID.getText();
     }
 
     @When("the admin searches for employees using the following data:")
-    public void the_admin_searches_for_employees_using_the_following_data(io.cucumber.datatable.DataTable dataTable) {
+    public void the_admin_searches_for_employees_using_the_following_data(io.cucumber.datatable.DataTable dataTable) throws InterruptedException {
 
-        List<Map<String, String>> searchData = dataTable.asMaps();
-        for (Map<String, String> row : searchData) {
+        List<Map<String, String>> rows = dataTable.asMaps();
 
-            String fieldType = row.get("fieldType");
-            String input = row.get("input");
-            expectedResult = row.get("expectedResult");
+        for (Map<String, String> row : rows) {
 
-            switch (fieldType) {
-                case "EmployeeName":
-                case "CaseInsensitive":
-                    sendText(input,employeeSearchPage.empNameSearchField);
-                    break;
-                case "Employee ID":
-                    if (input.equals("<EMP_ID>")) {
-                        sendText(employeeID,employeeSearchPage.empIdSearchField);
-                    } else {
-                        sendText(input,employeeSearchPage.empIdSearchField);
-                    }
-                    break;
+            String fieldType = row.get("fieldType").trim();
+            String input = row.get("input") == null ? "" : row.get("input").trim();
+            String expectedResult = row.get("expectedResult").trim().toLowerCase();
 
-                case "Non-Existing Name":
-                    sendText(input,employeeSearchPage.empNameSearchField);
-                    break;
-
-                case "Non-Existing ID":
-                    sendText(input,employeeSearchPage.empIdSearchField);
-                    break;
-
-                case "Empty":
-                    // leave fields empty intentionally
-                    break;
-
-                case "Special Characters":
-                    sendText(input,employeeSearchPage.empIdSearchField);
-                    break;
+            if ("SAVED_ID".equalsIgnoreCase(input)) {
+                input = getSavedEmpId();
             }
 
-            click(employeeSearchPage.searchButton);
+            // ALWAYS reset first (prevents leftover data causing fails)
+            click(employeeSearchPage.resetButton);
+            waitForElementToBeVisible(employeeSearchPage.empNameSearchField);
+            waitForElementToBeVisible(employeeSearchPage.empIdSearchField);
 
+            // ---- Perform search based on field type ----
+            // Normalize fieldType
+            String ft = fieldType.trim();
+
+            if (ft.equalsIgnoreCase("EmployeeName")
+                    || ft.equalsIgnoreCase("CaseInsensitive")
+                    || ft.equalsIgnoreCase("Non-Existing Name")
+                    || ft.equalsIgnoreCase("Special Characters")) {
+
+                searchEmployeeByName(input);
+
+            }  else if (ft.equalsIgnoreCase("Employee ID")
+                    || ft.equalsIgnoreCase("Non-Existing ID")) {
+
+                clear(employeeSearchPage.empIdSearchField);
+                sendText(employeeSearchPage.empIdSearchField, input); // FIXED
+                click(employeeSearchPage.searchButton);
+                waitForSearchToFinish();
+
+            } else if (ft.equalsIgnoreCase("Empty")) {
+                // leave empty, but still click search
+                click(employeeSearchPage.searchButton);
+                waitForSearchToFinish();
+
+            } else {
+                throw new RuntimeException("Unknown fieldType: [" + fieldType + "]");
+            }
+
+            // ---- Validate results based on expectedResult text ----
+            if (expectedResult.contains("no records found")) {
+                validateNoRecordsFound();
+            } else if (expectedResult.contains("exact id")) {
+                validateExactEmployeeIdDisplayed(input);
+            } else {
+                validateMatchingResultsDisplayed();
+            }
         }
     }
 
     @Then("the system should display results according to the expectedResult")
     public void the_system_should_display_results_according_to_the_expected_result() {
+        // Validation is performed per row in the
+    }
 
-        if (expectedResult.contains("No Records Found")) {
-            isDisplayed(employeeSearchPage.noRecFound);
-
-        } else {
-           // isDisplayed()
-           // assertTrue(employeeList.searchResultsTable.isDisplayed());
+    //helper method
+    private boolean isNoRecordsFoundSafe() {
+        try {
+            return employeeSearchPage.noRecFound.isDisplayed();
+        } catch (Exception e) {
+            return false;
         }
     }
+    public void validateMatchingResultsDisplayed() {
+        // If "No Records Found" is visible, then it's not matching results
+        if (isNoRecordsFoundSafe()) {
+            throw new AssertionError("Expected matching results, but 'No Records Found' was displayed.");
+        }
+        // Otherwise expect at least one result row (use what you already have: getID)
+        waitForElementToBeVisible(employeeSearchPage.getID);
     }
+
+}
+
 

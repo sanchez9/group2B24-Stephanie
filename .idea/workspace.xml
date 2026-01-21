@@ -5,28 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db2d15c9-1402-4d67-813d-6c7e88f9c1da" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Adding employees using excel file 2026-01-20-22-19-58.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-01-00-02.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-01-03-28.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-13-41-13.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-13-44-59.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-09-16.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-10-53.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-17-36.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-35-20.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-44-27.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-52-21.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-13-09-15.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-13-22-29.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-04-15.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-37-47.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-41-56.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-58-51.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-00-21.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-11-50.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-25-56.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-34-02.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/screenshots/passed/Adding employees using excel file 2026-01-20-22-28-20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/steps/Hooks.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/steps/Hooks.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,12 +31,12 @@
     &quot;assignee&quot;: &quot;sanchez9&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/SyntaxTechnologies/group2B24.git&quot;,
-    &quot;accountId&quot;: &quot;4cf690db-02d7-4adc-8a47-7338eb38cab2&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/sanchez9/group2B24-Stephanie.git",
+    "accountId": "4cf690db-02d7-4adc-8a47-7338eb38cab2"
   }
-}</component>
+}]]></component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -74,7 +56,8 @@
     "Maven.B24GroupProject [test].executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Main",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/sanch/IdeaProjects/group2B24/src/test/resources"
   }

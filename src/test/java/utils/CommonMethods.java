@@ -4,6 +4,7 @@ import org.apache.commons.io.FileUtils;
 import org.junit.Assert;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -31,7 +32,14 @@ public class CommonMethods extends PageInitializer{
         // the switch launches the browser set in the properties file without changing the code.
         switch (ConfigReader.read("browser")){
             case "Chrome":
-                driver = new ChromeDriver();
+                ChromeOptions options = new ChromeOptions();
+                options.addArguments("--headless=new");
+                options.addArguments("--window-size=1920,1080");
+                options.addArguments("--disable-gpu");
+                options.addArguments("--no-sandbox");
+                options.addArguments("--disable-dev-shm-usage");
+
+                driver = new ChromeDriver(options);
                 break;
             case "Firefox":
                 driver= new FirefoxDriver();
@@ -42,7 +50,7 @@ public class CommonMethods extends PageInitializer{
             default:
                 throw new RemoteException("Invalid Browser Name");
         }
-        driver.manage().window().maximize();
+       // driver.manage().window().maximize();
         driver.get(ConfigReader.read("url"));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
         //this method will call all the objects when we launch the application

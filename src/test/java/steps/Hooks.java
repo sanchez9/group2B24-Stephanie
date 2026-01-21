@@ -3,8 +3,10 @@ package steps;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.openqa.selenium.JavascriptExecutor;
 import utils.CommonMethods;
 import java.io.IOException;
+import java.sql.Driver;
 
 public class Hooks extends CommonMethods {
     //pre-condition for all feature file
@@ -24,6 +26,9 @@ public class Hooks extends CommonMethods {
 // which we store in 'pic' so it can be attached to the Cucumber report.
 // After capturing the screenshot, we close the browser to end the test session.
         byte [] pic;
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("window.scrollTo(0, 0)");
 
 //separate folders for failed and passed
         if (scenario.isFailed()) {

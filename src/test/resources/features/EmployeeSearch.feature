@@ -7,7 +7,7 @@ Feature: Employee Search in HRMS
     Given the admin user is logged into the HRMS application
     And the admin navigates to the PIM Employee List page
     And an employee named "Ana Karenina" exists in the system
-  @employeeSearch
+  @sprint1
   Scenario: Search employees using various criteria
     When the admin searches for employees using the following data:
 

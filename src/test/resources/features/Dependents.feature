@@ -8,7 +8,7 @@ Feature: Manage dependents in employee profile
     And user clicks on Dependents options
     Then user can see Assigned Dependent text
 
-  @Full
+  @sprint1
   Scenario: Adding a dependent for child
     When user adds dependents with valid data
 
@@ -21,7 +21,7 @@ Feature: Manage dependents in employee profile
       | Beyonce Knowles            | Child        | 1981-09-04 |
     Then dependent is saved successfully
 
-  @Full
+  @sprint1
   Scenario: Adding a dependent for child with invalid input
     When user adds dependents with invalid data
 
@@ -37,7 +37,7 @@ Feature: Manage dependents in employee profile
       | DMX                          | Child        | 2009-02-30 |
     Then validation error messages should appear
 
-  @Full
+  @sprint1
   Scenario: Adding a dependent for other
     When user adds dependents with valid data
 
@@ -51,7 +51,7 @@ Feature: Manage dependents in employee profile
     Then dependent is saved successfully
 
 
-  @Full
+  @sprint1
   Scenario: Adding a dependent for other with invalid input
     When user adds dependents with invalid data
       | name                       | relationship | specification | dob         |
@@ -76,13 +76,13 @@ Feature: Manage dependents in employee profile
     When user edits dependents other information using excel and verifies them
 
 
-  @Full
+  @sprint1
   Scenario: Delete single dependent
     When user clicks delete icon
     And user clicks the confirm delete button
     Then user receives successfully deleted message
 
-  @Full
+  @sprint1
   Scenario: Delete all added dependents
     When user clicks on select all checkbox
     And user clicks on delete selected button

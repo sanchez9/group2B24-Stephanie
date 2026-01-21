@@ -9,6 +9,7 @@ public class PageInitializer {
     public static AddEmployeePage addEmployeePage;
     public static DependentsPage dependentsPage;
     public static MyInfoPage myInfoPage;
+    public static AddEmployeePages addEmployeePages;
 
     public static void initializePageObjects(){
         employeeSearchPage=new EmployeeSearchPage();
@@ -17,5 +18,6 @@ public class PageInitializer {
         addEmployeePage=new AddEmployeePage();
         dependentsPage = new DependentsPage();
         myInfoPage = new MyInfoPage();
+        addEmployeePages = new AddEmployeePages();
     }
 }

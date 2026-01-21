@@ -5,31 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="db2d15c9-1402-4d67-813d-6c7e88f9c1da" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for child with invalid input 2026-01-20-20-04-32.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for other with invalid input 2026-01-20-19-45-32.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for other with invalid input 2026-01-20-20-05-46.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-19-41-32.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-20-03-58.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-20-07-40.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child with invalid input 2026-01-20-19-43-56.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child with invalid input 2026-01-20-20-09-59.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-19-44-36.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-20-05-12.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-20-10-39.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other with invalid input 2026-01-20-20-12-39.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete all added dependents 2026-01-20-19-46-01.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete all added dependents 2026-01-20-20-13-09.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete single dependent 2026-01-20-19-45-47.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete single dependent 2026-01-20-20-12-54.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/pages/DependentsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/pages/MyInfoPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/steps/DependentSteps.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/Dependents.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/utils/PageInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/utils/PageInitializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Adding employees using excel file 2026-01-20-22-19-58.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-01-00-02.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-01-03-28.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-13-41-13.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-13-44-59.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-09-16.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-10-53.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-18-14-17-36.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-35-20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-44-27.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-12-52-21.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-13-09-15.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-13-22-29.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-04-15.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-37-47.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-41-56.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-14-58-51.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-00-21.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-11-50.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-25-56.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/failed/Search employees using various criteria 2026-01-19-15-34-02.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/screenshots/passed/Adding employees using excel file 2026-01-20-22-28-20.png" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,18 +43,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "sanchez9"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;sanchez9&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/SyntaxTechnologies/group2B24.git",
-    "accountId": "4cf690db-02d7-4adc-8a47-7338eb38cab2"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/SyntaxTechnologies/group2B24.git&quot;,
+    &quot;accountId&quot;: &quot;4cf690db-02d7-4adc-8a47-7338eb38cab2&quot;
   }
-}]]></component>
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -77,23 +74,23 @@
     "Maven.B24GroupProject [test].executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/sanch/IdeaProjects/group2B24/src/test/resources/features"
+    "last_opened_file_path": "C:/Users/sanch/IdeaProjects/group2B24/src/test/resources"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\resources" />
       <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\resources\features" />
       <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\java\steps" />
       <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\java\pages" />
       <recent name="C:\Users\sanch\IdeaProjects\group2B24\screenshots" />
-      <recent name="C:\Users\akhar\OneDrive\Desktop\group2B2-am-add-dependencies\group2B24\src\test\resources\features" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="steps" />
-      <recent name="pages" />
       <recent name="utils" />
+      <recent name="pages" />
+      <recent name="steps" />
     </key>
   </component>
   <component name="RunManager" selected="JUnit.RunnerClass">

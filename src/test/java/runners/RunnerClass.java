@@ -13,11 +13,11 @@ import org.junit.runner.RunWith;
         //when you set the value of dry run to true, it stops execution and scans all the step def
         //and provides missing step definitions, to execute the test case, set the value to false
         dryRun = false,
-        tags= "@sprint1",
+        tags= "@Full",
         //pretty - it prints all the steps in console, so that you can check which is failing with links
         plugin= {"pretty", "html:target/cucumber.html","json:target/cucumber.json",
-                "rerun:target/failed.txt"}
-        //rerun plugin creates the file having the path of only failed test cases
+               "rerun:target/failed.txt"}
+       // rerun plugin creates the file having the path of only failed test cases
 )
 public class RunnerClass {
 }

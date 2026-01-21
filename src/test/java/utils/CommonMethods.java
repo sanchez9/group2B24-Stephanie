@@ -1,98 +1,200 @@
 package utils;
 
-import org.junit.Assert;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.File;
 import java.io.IOException;
-import java.rmi.RemoteException;
+import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Date;
+import java.util.List;
+import java.util.function.BooleanSupplier;
 
-public class CommonMethods extends PageInitializer{
+
+public class CommonMethods extends PageInitializer {
+
     public static WebDriver driver;
-    public static void setupApplication() throws IOException {
-        // read the properties file and launch the browser specified in it.
-        // the switch launches the browser set in the properties file without changing the code.
-        switch (ConfigReader.read("browser")){
+
+    public void openBrowserAndLaunchApplication() {
+
+        switch (ConfigReader.read("browser")) {
+
             case "Chrome":
+                //ChromeOptions options = new ChromeOptions();
+                // options.addArguments("--headless");
                 driver = new ChromeDriver();
                 break;
-            case "Firefox":
-                driver= new FirefoxDriver();
+            case "FireFox":
+                driver = new FirefoxDriver();
                 break;
             case "Edge":
-                driver=new EdgeDriver();
+                driver = new EdgeDriver();
+                break;
+            case "Safari":
+                driver = new SafariDriver();
                 break;
             default:
-                throw new RemoteException("Invalid Browser Name");
+                throw new RuntimeException("Invalid Browser Name");
         }
         driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
         driver.get(ConfigReader.read("url"));
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
-        //this method will call all the objects when we launch the application
+        //this ,method will call all the objects
         initializePageObjects();
     }
 
-    //This method creates and returns a reusable explicit wait object
-    public WebDriverWait getWait(){
-        return new WebDriverWait(driver,Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+    public void closeBrowser() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
-    //waits for element to bi clickable
-    public  void waitForElementToBeClickable(WebElement element){
-        getWait().until(ExpectedConditions.elementToBeClickable(element));
-    }
-
-    //will wait for element to bi visible
-    public void waitForElementToBeVisible(WebElement element){
-        getWait().until(ExpectedConditions.visibilityOf(element));
-    }
-
-    //waits for element to be clickable and then clicks
-    public  void click(WebElement element){
-        waitForElementToBeClickable(element);
-        element.click();
-    }
-
-    public void sendText(String text, WebElement element){
-        waitForElementToBeVisible(element);
+    public void sendText(String text, WebElement element) {
         element.clear();
         element.sendKeys(text);
     }
-    //this method validates by attribute value, passing expected results as a String, and element(for the actual results)
-    //not sure about attributeToBeNotEmpty() method
-    public void fieldValueValidationByValue(String expectedValue, WebElement element){
-        getWait().until(ExpectedConditions.attributeToBeNotEmpty(element,"value"));
-        String actualValue=element.getAttribute("value");
-        Assert.assertEquals(expectedValue,actualValue);
+
+    public void selectFromDropDown(WebElement dropDown, String visibleText) {
+        Select sel = new Select(dropDown);
+        sel.selectByVisibleText(visibleText);
     }
 
-    // overloading the above method With optional custom message
-    public void fieldValueValidationByValue(String expectedValue, WebElement element, String message){
-        getWait().until(ExpectedConditions.attributeToBeNotEmpty(element, "value"));
-        String actualValue = element.getAttribute("value");
-
-        Assert.assertEquals(message, expectedValue, actualValue);
+    public void selectFromDropDown(String value, WebElement dropDown) {
+        Select sel = new Select(dropDown);
+        sel.selectByValue(value);
     }
 
-    //this method validates by attribute Text, passing expected results as a String, and element(for the actual results)
-    public void fieldValueValidationByText(String expectedValue, WebElement element){
-        getWait().until(ExpectedConditions.visibilityOf(element));
-        String actualValue=element.getText();
-        Assert.assertEquals(expectedValue,actualValue);
+    public void selectFromDropDown(WebElement dropDown, int index) {
+        Select sel = new Select(dropDown);
+        sel.selectByIndex(index);
     }
 
-    // overloading the above method With optional custom message
-    public void fieldValueValidationByText(String expectedValue, WebElement element, String Message){
-        getWait().until(ExpectedConditions.visibilityOf(element));
-        String actualValue=element.getText();
-        Assert.assertEquals(expectedValue,actualValue);
+    public WebDriverWait getwait() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+        return wait;
+    }
+
+    public void waitForElementToBeClickAble(WebElement element) {
+        getwait().until(ExpectedConditions.elementToBeClickable(element));
+    }
+
+    public void click(WebElement element) {
+        waitForElementToBeClickAble(element);
+        element.click();
+    }
+
+    public JavascriptExecutor getJSExecutor() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        return js;
+    }
+
+    public void jsClick(WebElement element) {
+        getJSExecutor().executeScript("arguments[0].click();", element);
     }
 
 
+    public byte[] takeScreenshot(String fileName) {
+        //it accepts array of byte in cucumber for the screenshot
+        TakesScreenshot ts = (TakesScreenshot) driver;
+        byte[] picByte = ts.getScreenshotAs(OutputType.BYTES);
+        File sourceFile = ts.getScreenshotAs(OutputType.FILE);
+
+        try {
+            FileUtils.copyFile(sourceFile,
+                    new File(Constants.SCREENSHOT_FILEPATH +
+                            fileName + " " +
+                            getTimeStamp("yyyy-MM-dd-HH-mm-ss") + ".png"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return picByte;
+    }
+
+    public String getTimeStamp(String pattern) {
+        //this method will return the timestamp which we will add in ss method
+        Date date = new Date();
+
+        //yyyy-mm-dd-hh-mm-ss
+        SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+        return sdf.format(date);
+    }
+
+
+    public void selectFromCustomDropdown(
+            WebElement dropdown,
+            List<WebElement> options,
+            String value) {
+
+        click(dropdown);
+
+        getwait().until(ExpectedConditions.visibilityOfAllElements(options));
+
+        for (WebElement option : options) {
+            if (option.getText().trim().equalsIgnoreCase(value)) {
+                option.click();
+                return;
+            }
+        }
+
+        throw new RuntimeException("Option not found in dropdown: " + value);
+    }
+
+    public void waitForVisibility(WebElement element) {
+        getwait().until(ExpectedConditions.visibilityOf(element));
+    }
+
+    public void waitForInvisibility(WebElement element) {
+        getwait().until(ExpectedConditions.invisibilityOf(element));
+    }
+
+    public boolean isElementDisplayed(WebElement element) {
+        try {
+            return element.isDisplayed();
+        } catch (NoSuchElementException | StaleElementReferenceException e) {
+            return false;
+        }
+    }
+
+    public void waitForCondition(int seconds, BooleanSupplier condition) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
+        wait.until(driver -> condition.getAsBoolean());
+
+    }
+
+    public boolean isAnyElementDisplayed(WebElement... elements) {
+        for (WebElement element : elements) {
+            try {
+                if (element != null && element.isDisplayed()) {
+                    return true;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return false;
+    }
+
+    public void waitForLoaderToDisappear() {
+
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                    By.cssSelector("div.oxd-form-loader")
+            ));
+        } catch (TimeoutException e) {
+
+        }
+    }
 }
+
+
+
+
+

@@ -15,6 +15,9 @@ import java.rmi.RemoteException;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.Date;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+
 import org.openqa.selenium.By;
 
 public class CommonMethods extends PageInitializer{
@@ -255,4 +258,72 @@ public class CommonMethods extends PageInitializer{
         sendText(ConfigReader.read("password"),loginpage.passwordField);
         click(loginpage.loginButton);
 }
+    public void selectFromCustomDropdown(
+            WebElement dropdown,
+            List<WebElement> options,
+            String value) {
+
+        click(dropdown);
+
+        getWait().until(ExpectedConditions.visibilityOfAllElements(options));
+
+        for (WebElement option : options) {
+            if (option.getText().trim().equalsIgnoreCase(value)) {
+                option.click();
+                return;
+            }
+        }
+
+        throw new RuntimeException("Option not found in dropdown: " + value);
+    }
+
+    public void waitForVisibility(WebElement element) {
+        getWait().until(ExpectedConditions.visibilityOf(element));
+    }
+
+    public void waitForInvisibility(WebElement element) {
+
+        getWait().until(ExpectedConditions.invisibilityOf(element));
+    }
+
+    public boolean isElementDisplayed(WebElement element) {
+        try {
+            return element.isDisplayed();
+        } catch (NoSuchElementException | StaleElementReferenceException e) {
+            return false;
+        }
+    }
+
+    public void waitForCondition(int seconds, BooleanSupplier condition) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
+        wait.until(driver -> condition.getAsBoolean());
+
+    }
+
+    public boolean isAnyElementDisplayed(WebElement... elements) {
+        for (WebElement element : elements) {
+            try {
+                if (element != null && element.isDisplayed()) {
+                    return true;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return false;
+    }
+
+    public void waitForLoaderToDisappear() {
+
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(
+                    By.cssSelector("div.oxd-form-loader")
+            ));
+        } catch (TimeoutException e) {
+
+        }
+    }
 }
+
+
+

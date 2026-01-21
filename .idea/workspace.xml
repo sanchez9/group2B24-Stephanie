@@ -4,7 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="db2d15c9-1402-4d67-813d-6c7e88f9c1da" name="Changes" comment="" />
+    <list default="true" id="db2d15c9-1402-4d67-813d-6c7e88f9c1da" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for child with invalid input 2026-01-20-20-04-32.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for other with invalid input 2026-01-20-19-45-32.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/failed-dependents/Adding a dependent for other with invalid input 2026-01-20-20-05-46.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-19-41-32.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-20-03-58.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child 2026-01-20-20-07-40.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child with invalid input 2026-01-20-19-43-56.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for child with invalid input 2026-01-20-20-09-59.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-19-44-36.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-20-05-12.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other 2026-01-20-20-10-39.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Adding a dependent for other with invalid input 2026-01-20-20-12-39.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete all added dependents 2026-01-20-19-46-01.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete all added dependents 2026-01-20-20-13-09.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete single dependent 2026-01-20-19-45-47.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/screenshots/passed-dependents/Delete single dependent 2026-01-20-20-12-54.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/pages/DependentsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/pages/MyInfoPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/steps/DependentSteps.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/Dependents.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/RunnerClass.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/utils/CommonMethods.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/utils/PageInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/utils/PageInitializer.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -20,6 +46,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "sanchez9"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/SyntaxTechnologies/group2B24.git",
+    "accountId": "4cf690db-02d7-4adc-8a47-7338eb38cab2"
+  }
+}]]></component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -39,13 +77,17 @@
     "Maven.B24GroupProject [test].executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "ana__employee__search__feature",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/akhar/OneDrive/Desktop/group2B2-am-add-dependencies/group2B24/src/test/resources/features"
+    "last_opened_file_path": "C:/Users/sanch/IdeaProjects/group2B24/src/test/resources/features"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\resources\features" />
+      <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\java\steps" />
+      <recent name="C:\Users\sanch\IdeaProjects\group2B24\src\test\java\pages" />
+      <recent name="C:\Users\sanch\IdeaProjects\group2B24\screenshots" />
       <recent name="C:\Users\akhar\OneDrive\Desktop\group2B2-am-add-dependencies\group2B24\src\test\resources\features" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
